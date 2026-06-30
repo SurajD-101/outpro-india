@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display';
+  --font-body: 'Inter';
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: #0A1628;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 px-6 md:px-12 lg:px-20;
+  }
+
+  .container-xl {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-brand-accent text-white px-7 py-3.5 rounded-sm font-semibold text-sm tracking-wide hover:bg-blue-700 transition-colors duration-200;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-white text-white px-7 py-3.5 rounded-sm font-semibold text-sm tracking-wide hover:bg-white hover:text-brand-navy transition-colors duration-200;
+  }
+
+  .section-label {
+    @apply text-brand-accent text-xs font-semibold tracking-[0.2em] uppercase mb-3;
+  }
+
+  .h1 {
+    @apply font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight;
+  }
+
+  .h2 {
+    @apply font-display text-3xl md:text-4xl font-bold leading-tight;
+  }
+
+  .h3 {
+    @apply font-display text-xl md:text-2xl font-semibold;
+  }
+
+  .body-lg {
+    @apply text-lg text-brand-slate leading-relaxed;
+  }
+
+  .card {
+    @apply bg-white border border-gray-100 rounded-sm hover:shadow-lg transition-shadow duration-300;
+  }
+}
+
+/* Animated underline for nav links */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #2563EB;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gold accent divider */
+.gold-divider {
+  width: 48px;
+  height: 3px;
+  background: #F59E0B;
+  margin: 16px 0 24px;
+}
